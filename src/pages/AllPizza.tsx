@@ -9,9 +9,9 @@ const AllPizza = () => {
   const navigate = useNavigate();
 
   const [pizzak, setPizzak] = useState<Array<Pizza>>([]);
-  const [kosar, setKosar] = useState<Array<number>>(
+  const [cart, setCart] = useState<Array<number>>(
     JSON.parse(localStorage.getItem("kosar") ?? "[]")
-  );
+  ); // csak ID-kat tárolok
 
   useEffect(() => {
     apiClient
@@ -21,8 +21,8 @@ const AllPizza = () => {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem("kosar", JSON.stringify(kosar));
-  }, [kosar]);
+    localStorage.setItem("kosar", JSON.stringify(cart));
+  }, [cart]);
 
   const generateCard = (p: Pizza) => {
     return (
@@ -38,7 +38,13 @@ const AllPizza = () => {
             >
               Megtekintés
             </Button>
-            <Button onClick={() => setKosar([...kosar, Number(p.id)])}>
+            <Button
+              onClick={() => {
+                setCart([...cart, Number(p.id)]);
+                toast.success("Sikeresen a kosárba tetted a terméket!");
+              }}
+              variant="info"
+            >
               Kosárba
             </Button>
           </Card.Body>
